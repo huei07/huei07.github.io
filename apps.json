@@ -8,6 +8,15 @@
       },
       "icon": "https://huei07.github.io/icons/suberu.png",
       "url": "https://play.google.com/store/apps/details?id=com.satokichi.pirka.suberu"
+    },
+    {
+      "id": "com.satokichi.pirka.yukiakari",
+      "name": {
+        "ja": "ピルカのゆきあかり",
+        "en": "Pirka's Snow Lanterns"
+      },
+      "icon": "https://huei07.github.io/icons/yukiakari.png",
+      "url": "https://play.google.com/store/apps/details?id=com.satokichi.pirka.yukiakari"
     }
   ]
 }

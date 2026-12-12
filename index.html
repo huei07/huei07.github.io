@@ -1,34 +1,199 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>さときち</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; line-height: 1.8; color: #2f3a56; background: #f6f9fc; }
-  h1 { font-size: 1.6rem; }
-  .app { background: #fff; border: 3px solid #2f3a56; border-radius: 20px; padding: 16px 22px; margin: 20px 0; }
-  .app h2 { margin: 0 0 4px; font-size: 1.2rem; }
-  a { color: #2f6db5; }
-  footer { margin-top: 48px; color: #5a6a86; font-size: 0.9rem; }
-</style>
-</head>
-<body>
-<h1>さときち</h1>
-<p>スマートフォン向けの小さなゲームを作っています。</p>
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ピルカのまち ｜ ピルカシリーズ</title>
+<meta name="description" content="ピルカと歩く、雪と灯りの港町。時計台の広場から、凍った湖や灯台の見える岬まで。ピルカのスマホゲームも紹介します。">
+<style>*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#1a2441;color:#fff;font:700 15px/1.55 "Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+canvas{display:block;touch-action:none}
+#boot{position:fixed;inset:45% 0 auto;text-align:center}
+button,a{color:inherit;cursor:pointer;text-decoration:none;background:none;border:0;font:inherit}
+#welcome button,#panel button,#panel a{touch-action:manipulation;transition:transform .2s,background .2s,filter .2s}
+#welcome button:hover,#panel button:hover,#panel a:hover{transform:translateY(-2px);filter:brightness(1.07)}
+button:focus-visible,a:focus-visible{outline:3px solid #f994ab;outline-offset:2px}
+#welcome{position:fixed;inset:0;background:#19233f;isolation:isolate;--edge:max(6vw,env(safe-area-inset-left),26px);overflow:auto;touch-action:pan-y}
+.cover,.cover:after{position:absolute;inset:0;z-index:-1;min-height:480px}
+.cover{background-position:68% 55%;background-size:cover}
+.cover:after{content:"";background:linear-gradient(90deg,#101f40db 0%,#18294792 29%,transparent 58%),linear-gradient(0deg,#101831ed,transparent 28%,transparent 79%,#1d284232)}
+#welcome header{position:absolute;top:max(5vh,env(safe-area-inset-top),24px);left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.brand{width:clamp(108px,10vw,153px);filter:drop-shadow(0 2px 6px #19234167)}
+.lang,.soft{background:#19284675;border:1px solid #fff9;border-radius:40px;backdrop-filter:blur(12px)}
+.lang{padding:7px 15px;font-size:13px}
+.intro{position:absolute;left:var(--edge);top:max(44%,199px);transform:translateY(-50%);text-shadow:0 3px 14px #18244557}
+.eyebrow{display:flex;gap:15px;align-items:center;letter-spacing:.31em;font-size:clamp(11px,1vw,15px);color:#ffe6b6}
+.eyebrow i{width:32px;height:1px;background:#ffe6b6}
+#welcome h1{font:800 clamp(48px,6.2vw,116px)/1.24 "Yu Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;letter-spacing:-.045em;margin:.2em 0 .12em;color:#fffcf1}
+html[lang=en] #welcome h1{font-family:Georgia,serif;font-size:min(6.4vw,120px)}
+.intro p{font-size:clamp(15px,1.36vw,24px);letter-spacing:.09em;margin:.3em 0 2.1em}
+.actions,.links{display:flex;gap:14px}
+.actions button,#panel .primary,.links button,.copy button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:40px;font-size:16px}
+.primary{color:#29344c;background:#ffdfa0;box-shadow:0 4px 18px #28233e24}
+#welcome svg,#panel svg{width:21px;height:21px;flex:none}
+#welcome nav{position:absolute;top:max(calc(100% - 110px - env(safe-area-inset-bottom)),384px);left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:clamp(14px,2vw,40px)}
+#welcome nav b{letter-spacing:.2em;font-size:13px;color:#ffebc4}
+#welcome nav button{padding:0;text-shadow:0 1px 7px #101931;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#welcome nav img{width:clamp(46px,4.7vw,80px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid #fff9}
+#panel{position:fixed;inset:0;margin:auto;color:#253759;border:none;padding:24px;border-radius:26px;width:min(710px,94vw);background:#fffaf2;max-height:90dvh;box-shadow:0 18px 70px #10183666;overscroll-behavior:contain;touch-action:pan-y}
+#panel::backdrop{background:#111d38a6;backdrop-filter:blur(6px)}
+.paneltop,.links,.games button,.stops>div,.stops button,em{display:flex;align-items:center}
+.paneltop{gap:8px;margin-bottom:18px}
+.paneltop h2{font-size:clamp(16px,3.8vw,24px);margin:0;flex:1;line-height:1.32}
+.tiny,.snap{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e1ebf4}
+.games,.stops{display:grid;gap:10px}
+.games button,.stops>div{border-radius:17px;background:#e5f2f5;padding:10px;gap:18px;text-align:left}
+.games button:nth-child(2){background:#e6e8fa}
+.games button:nth-child(3){background:#f8e6e3}
+.games span,.stops span{flex:1}
+.games img,.stops img{width:79px;height:95px;object-fit:cover;border-radius:12px}
+#panel small{color:#456480;letter-spacing:.08em;font-size:12px}
+#panel strong{display:block;font-size:clamp(15px,2.7vw,20px)}
+#panel em{font-size:13px;color:#536580;font-style:normal;gap:4px;margin-top:5px}
+#panel em svg{width:16px;height:16px}
+.detail{display:grid;grid-template-columns:45% 1fr;gap:24px;align-items:center}
+.phone>*{width:100%;max-height:65dvh;display:block;border-radius:15px;object-fit:contain;background:#19233f;aspect-ratio:9/16}
+.copy p{font-size:16px;line-height:1.95}
+#panel .copy a,.copy button,.links button{width:100%;margin-top:10px;padding:12px;font-size:15px}
+.links button,.copy button{background:#d9eff2}
+.links button:last-child{background:#eee6dc}
+#panel .note{margin:14px 0;font-size:14px;color:#516682}
+.stops{grid-template-columns:1fr 1fr}
+.stops>div{gap:3px;background:#ebf0f5;padding:6px}
+.stops button:first-child{flex:1;text-align:left;padding:0;gap:10px}
+.stops img{width:68px;height:58px}
+.snap{background:#fff;justify-content:center}
+@media(max-width:950px){
+ #welcome nav{gap:14px;justify-content:space-between}#welcome nav b{display:none}#welcome nav button{font-size:13px;gap:6px}
+ .actions button{padding:12px 16px;font-size:14px}
+}
+@media(max-aspect-ratio:1/1){
+ .cover{background-position:50% 50%}
+ .cover:after{background:linear-gradient(0deg,#14213eee,transparent 25%,transparent 49%,#18264b99 77%,#192749b5)}
+ .intro{top:max(14%,87px);left:0;right:0;transform:none;text-align:center}
+ .intro p{font-size:14px;margin:4px 0 16px}
+ .eyebrow{display:none}
+ #welcome h1,html[lang=en] #welcome h1{font-size:clamp(34px,10vw,64px);margin:0}
+ .actions{justify-content:center}
+ #welcome header{top:max(env(safe-area-inset-top),18px)}
+ #welcome nav{top:max(calc(100% - 101px - env(safe-area-inset-bottom)),402px);left:12px;right:12px;gap:3px;justify-content:space-evenly}
+ #welcome nav button{flex-direction:column;font-size:clamp(9px,2.65vw,14px)}
+}
+@media(max-width:610px){
+ #panel{padding:15px;border-radius:20px}
+ .stops{grid-template-columns:1fr}
+ .games button{gap:9px}.games img{width:60px;height:90px}
+ .detail{grid-template-columns:1fr;gap:10px}
+ .phone>*{max-height:42dvh;margin:auto;width:auto;max-width:100%}
+ .copy p{font-size:14px;line-height:1.65;margin:4px 0 8px}
+ .paneltop{margin-bottom:10px}
+ #panel .copy a,.copy button,.links button{font-size:14px;padding:9px;margin-top:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .cover,.cover:after{min-height:100%}
+ #welcome header{top:12px}.brand{width:86px}.intro{top:45%}.intro p{margin:3px 0 13px}.eyebrow{display:none}
+ #welcome h1{font-size:36px}
+ #welcome nav{top:auto;bottom:13px}#welcome nav img{width:34px}#welcome nav button{font-size:11px}
+}
 
-<div class="app">
-  <h2>ピルカのすべるまち</h2>
-  <p>雪の町で、氷の上をすべってお家に帰るパズルゲーム（Android）</p>
-  <p><a href="pirka/privacy.html">プライバシーポリシー / Privacy Policy</a></p>
-</div>
 
-<div class="app">
-  <h2>ピルカのゆきあかり</h2>
-  <p>雪の町で、間に合うように床を操作して灯りをつけていくパズルゲーム（Android）</p>
-  <p><a href="yukiakari/privacy.html">プライバシーポリシー / Privacy Policy</a></p>
-</div>
 
-<footer>お問い合わせ：huei070701@gmail.com</footer>
-</body>
-</html>
+#trackToggle{white-space:nowrap;flex:none;font-size:13px;padding:8px 12px;color:#284964;background:#d3f2ec;border-radius:23px}
+#trackToggle[aria-pressed=false]{background:#e1e7ef}
+@media(max-width:490px){#trackToggle{font-size:11px;padding:9px 8px}.paneltop{gap:5px}.tiny{width:34px;height:34px}}
+
+/* Keep the publisher and support links visible before the 3D scene loads. */
+.fallback{padding:6vw;font-size:16px}
+.fallback a{text-decoration:underline}
+#welcome nav{top:auto;bottom:calc(52px + env(safe-area-inset-bottom))}
+#welcome footer{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:22px;background:#101c38a8;padding:2px 12px calc(2px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.03em;color:#f4f7ff}
+#welcome footer a,#welcome footer button{display:inline-flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap;padding:0;touch-action:manipulation}
+#welcome footer a:hover,#welcome footer button:hover{color:#ffdfa0;text-decoration:underline;text-underline-offset:3px}
+#welcome footer svg,#panel .privacy svg{width:16px;height:16px}
+#welcome footer b{display:none}
+#panel a.privacy{display:flex;align-items:center;gap:4px}
+#panel .copy a.privacy{justify-content:center;color:#476383;text-decoration:underline;text-underline-offset:4px;font-size:13px;margin-top:4px;padding:9px}
+.policies{display:grid;gap:10px}
+.policies a{justify-content:space-between;background:#e5f2f5;border-radius:14px;padding:15px 18px}
+.policies a:last-child{background:#e6e8fa}
+@media(max-width:520px){
+ #welcome footer{gap:clamp(9px,3.4vw,18px);font-size:clamp(10px,3vw,12px);letter-spacing:0}
+ #welcome footer a span{display:none}
+ #welcome footer b{display:inline}
+ #welcome footer a{gap:3px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #welcome footer{font-size:11px}
+ #welcome footer a,#welcome footer button{min-height:28px}
+ #welcome nav{bottom:calc(37px + env(safe-area-inset-bottom))}
+ .intro{top:43%}
+}
+@media(max-height:395px) and (orientation:landscape){
+ .intro p{margin:0 0 6px;font-size:13px}
+ #welcome h1{margin:0;font-size:30px}
+ .actions button{padding:8px 14px}
+}
+@media(max-aspect-ratio:1/1){
+ .cover{bottom:calc(clamp(18px, 118px - 13vh, 50px) + env(safe-area-inset-bottom));background-position:50% 85%}
+}
+@media(max-height:710px) and (orientation:portrait){
+ #welcome nav img{width:38px}
+ #welcome nav{bottom:calc(46px + env(safe-area-inset-bottom))}
+ .intro{top:76px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .cover,.cover:after{min-height:0}
+ .cover{bottom:calc(32px + env(safe-area-inset-bottom));background-position:68% 80%}
+}
+</style></head><body>
+<canvas id="field"></canvas><div id="ui"></div>
+<main id="welcome"><section class="fallback">
+<h1>ピルカのまち</h1>
+<h2>プライバシーポリシー / Privacy policies</h2>
+<p><a href="https://huei07.github.io/pirka/privacy.html">ピルカのすべるまち / Pirka's Slippery Town</a></p>
+<p><a href="https://huei07.github.io/yukiakari/privacy.html">ピルカのゆきあかり / Pirka's Snow Lanterns</a></p>
+<p>さときち　<a href="mailto:huei070701@gmail.com">huei070701@gmail.com</a></p>
+</section></main>
+<div id="boot" hidden></div>
+<dialog id="panel"></dialog>
+<script id="wear" type="application/octet-stream"></script><script id="model" type="application/octet-stream"></script>
+<script>/*offline*/</script><script>(()=>{var R={all:[3.181,.35],slide:[.65,.25],light:[.789,.29],guard:[10.9,.34]},F="pirka.town.sound",g=!0,x="",s,w,M=0;try{g=localStorage.getItem(F)!=="off"}catch{}var y=new Map;function ee(e){return window.assets?Promise.resolve(window.assets[e+".mp3"]):(y.has(e)||y.set(e,new Promise((t,o)=>{let n=document.createElement("script");n.src="media/"+e+"-bgm.js",n.onload=()=>{t(window.pirkaTracks[e]),n.remove()},n.onerror=()=>{y.delete(e),n.remove(),o(new Error("BGM "+e))},document.head.append(n)})),y.get(e))}var z=null;async function te(e,t){let o=window.AudioContext||window.webkitAudioContext;if(!o)return;s??(s=new o),await s.resume();let n=await ee(e);if(M!==t)return;let b=(z?.id===e?z.buffer:null)||await s.decodeAudioData(Uint8Array.from(atob(n),L=>L.charCodeAt(0)).buffer);if(M!==t)return;z={id:e,buffer:b};let l=s.createBufferSource(),d=s.createGain();l.buffer=b,l.loop=!0,l.loopStart=R[e][0],l.loopEnd=b.duration,l.connect(d),d.connect(s.destination),d.gain.value=0,d.gain.setTargetAtTime(R[e][1],s.currentTime,.105),l.onended=()=>{l.disconnect(),d.disconnect()},l.start(),w={src:l,gain:d}}function D(){let e=++M;if(w){let t=s.currentTime;w.gain.gain.setTargetAtTime(0,t,g?.064:.013),w.src.stop(t+(g?.37:.075)),w=null}x&&g&&te(x,e).catch(t=>{if(e!==M)return;console.warn(t);let o=document.getElementById("trackToggle");o&&(o.textContent="BGM \u2014")})}document.addEventListener("visibilitychange",()=>{s&&(document.hidden?s.suspend().catch(()=>{}):s.resume().catch(()=>{}))});var c={get on(){return g},set(e){if(e!==g){g=e;try{localStorage.setItem(F,e?"on":"off")}catch{}D()}},select(e){x!==e&&(x=e,D())}};var Q={x:27.55,z:3.05,ride:!0},v=[["home","\u5357\u306E\u5C0F\u9053","Snowy lane",0,9.2,0,.087,4.24],["clock","\u6642\u8A08\u53F0\u306E\u5E83\u5834","Clock square",.42,-4.92,.23,-.146,5.1,-1.42,-5.9,"all",15],["ice","\u6C37\u306E\u6E56","Frozen lake",5.63,.22,-1.46,.15,4.26,4.52,1.56,"slide",13],["canal","\u6C34\u8DEF\u306E\u753A","Lantern canal",17.53,-6.82,-1.17,.15,4,17.25,-5.39,"light",4],["grove","\u3069\u3093\u3050\u308A\u306E\u68EE","Acorn grove",-20.38,-1.95,1.55,.14,4,-19.6,-3.81,"guard",8],["station","\u8E0F\u5207\u306E\u3042\u308B\u99C5\u524D","Station crossing",-12.39,-18.47,.32,-.026,4.46,null,null,null,10],["port","\u6C37\u306E\u5009\u5EAB\u306E\u3042\u308B\u6E2F","Ice harbour",6.48,-22.87,-.46,-.089,5.44,null,null,null,14],["cape","\u706F\u53F0\u306E\u898B\u3048\u308B\u5CAC","Lighthouse cape",25.46,-29.74,.011,-.118,3.45,null,null,null,16],["hill","\u661F\u7A7A\u306E\u4E18","Starlight hill",-25.3,18.51,-.94,.085,4.05,null,null,null,18],["swing","\u30D6\u30E9\u30F3\u30B3","Swing",Q.x,Q.z+1.12,-.31,.107,3.86],["park","\u96EA\u306E\u904A\u3073\u5834","Snow playground",23.9,6.41,-.16,.22,4.7,null,null,null,6]].map(([e,t,o,n,H,b,l,d,L,_,V,J])=>({id:e,name:t,en:o,x:n,z:H,angle:b,pitch:l,zoom:d,sx:L,sz:_,app:V,album:J})),re=v.filter(e=>e.app).map(e=>({...e,x:e.sx,z:e.sz}));var G=e=>document.getElementById(e),i=G("panel"),u=G("welcome"),j=G("boot"),f=e=>window.assets?.[e]||"media/"+e,T=[{id:"slide",policy:"pirka/privacy.html",place:"ice",name:"\u30D4\u30EB\u30AB\u306E\u3059\u3079\u308B\u307E\u3061",en:"Pirka\u2019s Slippery Town",genre:"\u6C37\u306E\u30D1\u30BA\u30EB",genreEn:"Sliding puzzle",text:"\u3072\u3068\u6ED1\u308A\u3067\u3001\u58C1\u306B\u3076\u3064\u304B\u308B\u307E\u3067\u6B62\u307E\u308C\u307E\u305B\u3093\u3002\u6C37\u3092\u62BC\u3057\u3066\u9053\u3092\u4F5C\u308A\u3001\u5C11\u306A\u3044\u624B\u6570\u3067\u30B4\u30FC\u30EB\u3092\u76EE\u6307\u305D\u3046\u3002",eng:"Pirka slides until she hits a wall. Push blocks of ice to open a route and reach the goal in as few moves as possible.",url:"https://play.google.com/store/apps/details?id=com.satokichi.pirka.suberu"},{id:"light",policy:"yukiakari/privacy.html",place:"canal",url:"https://play.google.com/store/apps/details?id=com.satokichi.pirka.yukiakari",name:"\u30D4\u30EB\u30AB\u306E\u3086\u304D\u3042\u304B\u308A",en:"Pirka\u2019s Snow Lanterns",genre:"\u9053\u3064\u306A\u304E\u30D1\u30BA\u30EB",genreEn:"Path puzzle",text:"\u30E9\u30F3\u30BF\u30F3\u3092\u624B\u306B\u6B69\u304D\u7D9A\u3051\u308B\u30D4\u30EB\u30AB\u3002\u5148\u56DE\u308A\u3057\u3066\u677F\u3092\u56DE\u3057\u305F\u308A\u3001\u3059\u3079\u3089\u305B\u305F\u308A\u3057\u306A\u304C\u3089\u3001\u96EA\u706F\u7C60\u307E\u3067\u9053\u3092\u3064\u306A\u3054\u3046\u3002",eng:"Pirka keeps walking. Turn and slide tiles ahead of her to guide her lantern through the snowy night."},{id:"guard",place:"grove",name:"\u30D4\u30EB\u30AB\u306E\u3086\u304D\u3060\u308B\u307E\u307C\u3046\u3048\u3044",en:"Pirka\u2019s Snowman Defense",genre:"\u30BF\u30EF\u30FC\u30C7\u30A3\u30D5\u30A7\u30F3\u30B9",genreEn:"Tower defense",text:"\u96EA\u7389\u3092\u3053\u308D\u304C\u3057\u3001\u96EA\u3060\u308B\u307E\u306B\u98FE\u308A\u3092\u3064\u3051\u3066\u3001\u3044\u305F\u305A\u3089\u597D\u304D\u306A\u52D5\u7269\u305F\u3061\u304B\u3089\u753A\u3092\u5B88\u308D\u3046\u3002",eng:"Roll snowballs and decorate snowmen to protect the town from mischievous animals."}],r=!navigator.language.startsWith("ja"),m=null,E=!1,$=null,a=(e,t)=>r?t:e,h=e=>r?e.en:e.name,A=e=>r?e.en:e.name,p=e=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+e+'"/></svg>',B=p("M5 12h14m-6-6 6 6-6 6"),W=p("M5 6Q12 4 19 6Q21 8 22 17Q21 21 18 18L15 15H9L6 18Q3 21 2 17Q3 8 5 6ZM6 10h4m-2-2v4m7-2h.1m2.4-1.5h.1"),ne=p("M2 6h5l2-3h6l2 3h5v14H2ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"),Z=p("M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0"),S=e=>v.find(t=>t.id===e),C=e=>'<img alt="" src="'+f(e+".webp")+'">';function K(e,t){return'<a class="privacy" href="'+((window.assets?"https://huei07.github.io/":"")+e.policy+(r&&e.id==="light"?"#en":""))+'" target="_blank" rel="noopener noreferrer">'+t+p("M7 17 17 7M7 7h10v10")+"</a>"}function ae(){k(a("\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u30DD\u30EA\u30B7\u30FC","Privacy policies"),'<div class="policies">'+T.filter(e=>e.policy).map(e=>K(e,A(e))).join("")+"</div>")}function N(){document.documentElement.lang=r?"en":"ja",u.innerHTML=`<div class="cover"></div>
+ <header><img class="brand" src="${f("logo.svg")}" alt="\u30D4\u30EB\u30AB PIRKA"><button data-go="lang" class="lang">${r?"\u65E5\u672C\u8A9E":"EN"}</button></header>
+ <div class="intro"><div class="eyebrow"><i></i>${r?"PIRKA SERIES":"PIRKA\u2019S TOWN"}</div>
+ <h1>${a("\u30D4\u30EB\u30AB\u306E\u307E\u3061","Pirka\u2019s Town")}</h1>
+ <p>${a("\u96EA\u306E\u6E2F\u753A\u3092\u3001\u30D4\u30EB\u30AB\u3068\u6B69\u3053\u3046\u3002","A winter walk with Pirka by the sea.")}</p>
+ <div class="actions"><button class="primary" data-go="walk">${a("\u307E\u3061\u3092\u6B69\u304F","Explore in 3D")}${B}</button><button class="soft" data-go="all">${W}${a("\u30B2\u30FC\u30E0\u4E00\u89A7","Games")}</button></div></div>
+ <nav><b>${a("\u3088\u308A\u307F\u3061","PLACES")}</b>${["clock","canal","cape","hill"].map(t=>`<button data-go="@${t}">${C(t)}<span>${h(S(t))}</span></button>`).join("")}</nav>
+ <footer><span>\xA9 ${a("\u3055\u3068\u304D\u3061","Satokichi")}</span>
+ <a href="mailto:huei070701@gmail.com" aria-label="${a("\u304A\u554F\u3044\u5408\u308F\u305B","Contact")} huei070701@gmail.com">${p("M3 5h18v14H3zM3 6l9 7 9-7")}<span>huei070701@gmail.com</span><b>${a("\u304A\u554F\u3044\u5408\u308F\u305B","Contact")}</b></a>
+ <button data-go="policies">${a("\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u30DD\u30EA\u30B7\u30FC","Privacy policies")}</button></footer>`;let e=()=>u.querySelector(".cover").style.backgroundImage='url("'+f(innerHeight>=innerWidth?"tall.webp":"cover.webp")+'")';e(),window.onresize=e}function O(){let e=G("trackToggle");e&&(e.textContent="\u266B "+(c.on?"ON":"OFF"),e.setAttribute("aria-pressed",String(c.on)),e.setAttribute("aria-label",a("\u97F3\u697D\u3068\u52B9\u679C\u97F3","Music and sound effects")))}function k(e,t,o="",n=""){c.select(n),i.innerHTML=`<div class="paneltop">${o?'<button class="tiny" data-go="'+o+'">'+p("M15 5l-7 7 7 7")+"</button>":""}<h2 id="heading">${e}</h2>${n?'<button data-go="sound" id="trackToggle"></button>':""}<button class="tiny" aria-label="${a("\u9589\u3058\u308B","Close")}" data-go="close">${p("M6 6l12 12M6 18 18 6")}</button></div>${t}`,O(),i.setAttribute("aria-labelledby","heading"),m?.menu.release(),i.open||i.showModal(),i.scrollTop=0}function X(e){let t=T.find(n=>n.id===e);if(!t){k(a("\u30B2\u30FC\u30E0\u4E00\u89A7","Games"),'<div class="games">'+T.map(n=>`<button data-go="${n.id}">${C(n.id)}<span><small>${r?n.genreEn:n.genre}</small><strong>${A(n)}</strong><em>${Z}${h(S(n.place))}</em></span>${B}</button>`).join("")+"</div>",u.hidden?"guide":"","all");return}let o=t.id!=="guard";k(A(t),`<div class="detail"><div class="phone">${o?`<video playsinline controls muted loop ${matchMedia("(prefers-reduced-motion: reduce)").matches?"":"autoplay"} src="${f(t.id+".mp4")}" poster="${f(t.id+".webp")}"></video>`:C(t.id)}</div>
+ <div class="copy"><small>${r?t.genreEn:t.genre}</small><p>${r?t.eng:t.text}</p>
+ ${o?"":"<em>"+a("\u958B\u767A\u4E2D\u306E\u30B2\u30FC\u30E0\u753B\u9762\u3067\u3059","Game in development")+"</em>"}
+ ${t.url?'<a class="primary" href="'+t.url+'" target="_blank" rel="noopener noreferrer">'+a("Google Play \u3067\u898B\u308B","Google Play")+B+"</a>":""}
+ <button data-go="@${t.place}">${Z}${r?"Visit "+h(S(t.place)):h(S(t.place))+"\u3078\u884C\u304F"}</button>
+ ${t.policy?K(t,a("\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u30DD\u30EA\u30B7\u30FC","Privacy policy")):""}</div></div>`,"all",t.id)}function Y(){k(a("\u307E\u3061\u6848\u5185","Town guide"),`<div class="links"><button data-go="all">${W}${a("\u30B2\u30FC\u30E0\u4E00\u89A7","Games")}</button><button data-go="top">${a("\u8868\u7D19\u306B\u623B\u308B","Main page")}</button></div>
+ <p class="note">${a("\u884C\u304D\u5148\u3092\u9078\u3093\u3067\u79FB\u52D5\u3002\u30AB\u30E1\u30E9\u3067\u30A2\u30EB\u30D0\u30E0\u306E\u98A8\u666F\u3092\u64AE\u308C\u307E\u3059\u3002","Select a place to visit, or a camera to frame a photo.")}</p>
+ <div class="stops">${v.map(e=>`<div><button data-go="@${e.id}">${C(e.id)}<span>${h(e)}${e.app?"<em>"+W+(e.app==="all"?a("\u30B2\u30FC\u30E0\u4E00\u89A7","Games"):A(T.find(t=>t.id===e.app)).replace("\u30D4\u30EB\u30AB\u306E","").replace("Pirka\u2019s ",""))+"</em>":""}</span></button>${e.album?`<button class="snap" data-go="#${e.id}" aria-label="${h(e)} ${a("\u64AE\u5F71","Photo")}">${ne}</button>`:""}</div>`).join("")}</div>`)}function I(){c.select(""),i.close(),i.replaceChildren(),document.activeElement?.blur()}function U(){$&&m.travel($.slice(1),$[0]==="#"),$=null}function P(){E=!1,u.hidden=!1,j.hidden=!0,k(a("\u307E\u3061\u3092\u958B\u3051\u307E\u305B\u3093\u3067\u3057\u305F","Could not start 3D"),'<p class="note">'+a("WebGL 2 \u5BFE\u5FDC\u306E\u30D6\u30E9\u30A6\u30B6\u3067\u958B\u3044\u3066\u304F\u3060\u3055\u3044\u3002\u30B2\u30FC\u30E0\u4E00\u89A7\u306F\u3053\u306E\u307E\u307E\u898B\u3089\u308C\u307E\u3059\u3002","Use a WebGL 2 browser to explore. The games list is still available.")+'</p><button class="primary" data-go="all">'+a("\u30B2\u30FC\u30E0\u4E00\u89A7","Games")+"</button>")}window.town={soundtrack:c,guide:Y,games:X,failed:P,busy:()=>i.open||!u.hidden,ready(e,t){m={menu:e,travel:t},E=!1;for(let o of v){let n=new Image;n.src=f(o.id+".webp")}U()}};function q(e){if(e==="sound"){c.set(!c.on),O(),m?.menu.setSound(c.on);return}if(e==="lang"){r=!r,N();return}if(e==="policies")return ae();if(e==="guide")return Y();if(e==="top"){I(),u.hidden=!1;return}if(e==="close"){I(),u.hidden&&m?.menu.start();return}if(e!=="walk"&&!/^[@#]/.test(e))return X(e);if(I(),u.hidden=!0,$=e==="walk"?null:e,m)return m.menu.start(),U();E||(E=!0,j.hidden=!1,j.textContent=a("\u96EA\u306E\u307E\u3061\u3092\u6E96\u5099\u4E2D\u2026","Getting the town ready\u2026"),requestAnimationFrame(()=>requestAnimationFrame(()=>{try{if(!document.getElementById("field").getContext("webgl2",{antialias:!0,powerPreference:"high-performance"}))return P();if(window.beginWalk)window.beginWalk();else{let t=document.createElement("script");t.src="walk.js",t.onerror=P,document.body.append(t)}}catch(t){console.error(t),P()}})))}for(let e of[u,i])e.addEventListener("click",t=>{let o=t.target.closest("[data-go]");if(o&&q(o.dataset.go),t.target===i&&t.target===t.currentTarget){let n=i.getBoundingClientRect();(t.clientX<n.left||t.clientX>n.right||t.clientY<n.top||t.clientY>n.bottom)&&q("close")}});i.oncancel=e=>{e.preventDefault(),q("close")};N();})();
+</script></body></html>
+
+<!-- Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
