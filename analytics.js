@@ -3,6 +3,26 @@
   const home = document.getElementById('welcome');
   if (!home || location.origin !== 'https://huei07.github.io') return;
 
+  // Count once per visible top-level page load, independent of the optional GA4 tag.
+  // A fixed POST body only. No client ID, cookies, query, referrer or retries.
+  if (window.top === window && ['/', '/index.html'].includes(location.pathname)) {
+    function countView() {
+      if (document.visibilityState !== 'visible' || document.prerendering) return;
+      document.removeEventListener('visibilitychange', countView);
+      document.removeEventListener('prerenderingchange', countView);
+      try {
+        fetch('https://script.google.com/macros/s/AKfycbzR6Fc0Hucf05eJCuEm0U9zaFJWlMqG3YEMvds5yrsNDyfmIQ68jTK1q5TSmwIKgw4/exec', {
+          method: 'POST', body: 'pirka-home-v1', mode: 'no-cors',
+          credentials: 'omit', referrerPolicy: 'no-referrer',
+          redirect: 'manual', keepalive: true
+        }).catch(() => {});
+      } catch { /* Counting must not block the page or its controls. */ }
+    }
+    document.addEventListener('visibilitychange', countView);
+    document.addEventListener('prerenderingchange', countView);
+    countView();
+  }
+
   const id = 'G-5QGLTG6JMM';
   const key = 'pirka.analytics.v1';
   const disabled = 'ga-disable-' + id;
@@ -126,8 +146,8 @@
     settings.textContent = label;
     bar.setAttribute('aria-label', label);
     bar.querySelector('span span').textContent = ja
-      ? 'サイト改善のため、Google アナリティクスのCookieで訪問・散策開始・ストアへの移動を集計してもいいですか？'
-      : 'May we use Google Analytics cookies to count visits, 3D starts and store clicks to improve this site?';
+      ? '表示回数はCookieなしで集計します。Google アナリティクスのCookieで訪問者数・散策開始・ストアへの移動も集計していいですか？'
+      : 'We count views without cookies. May we also use Google Analytics cookies to measure visitors, 3D starts and store clicks?';
     bar.querySelector('a').textContent = ja ? 'Googleのデータ利用' : 'How Google uses data';
     deny.textContent = ja ? '許可しない' : 'Decline';
     allow.textContent = ja ? '許可する' : 'Allow';
