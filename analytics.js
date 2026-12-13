@@ -14,7 +14,7 @@
         fetch('https://script.google.com/macros/s/AKfycbzR6Fc0Hucf05eJCuEm0U9zaFJWlMqG3YEMvds5yrsNDyfmIQ68jTK1q5TSmwIKgw4/exec', {
           method: 'POST', body: 'pirka-home-v1', mode: 'no-cors',
           credentials: 'omit', referrerPolicy: 'no-referrer',
-          redirect: 'manual', keepalive: true
+          redirect: 'follow', keepalive: true
         }).catch(() => {});
       } catch { /* Counting must not block the page or its controls. */ }
     }
