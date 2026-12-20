@@ -17,6 +17,15 @@
       },
       "icon": "https://huei07.github.io/icons/yukiakari.png",
       "url": "https://play.google.com/store/apps/details?id=com.satokichi.pirka.yukiakari"
+    },
+    {
+      "id": "com.satokichi.pirka.yukidaruma",
+      "name": {
+        "ja": "ピルカのゆきだるま隊",
+        "en": "Pirka’s Snowman Squad"
+      },
+      "icon": "https://huei07.github.io/icons/yukidaruma.png",
+      "url": "https://play.google.com/store/apps/details?id=com.satokichi.pirka.yukidaruma"
     }
   ]
 }
